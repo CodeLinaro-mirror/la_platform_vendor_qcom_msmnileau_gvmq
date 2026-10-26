@@ -221,6 +221,7 @@ PRODUCT_PROPERTY_OVERRIDES  += \
 
 
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.asymmetric_support=true
 
 #$(call inherit-product, packages/services/Car/car_product/build/car.mk)
 $(call inherit-product, device/qcom/qssi_au/qssi_au_system_generic.mk)
@@ -695,9 +696,6 @@ PRODUCT_VENDOR_PROPERTIES += persist.rmnet.data.enable=true \
                             persist.data.df.iwlan_mux=9 \
                             persist.data.df.dev_name=rmnet_usb0
 
-# property to enable user to access Google WFD settings
-PRODUCT_VENDOR_PROPERTIES += persist.debug.wfd.enable=1
-
 # property to choose between virtual/external wfd display
 PRODUCT_VENDOR_PROPERTIES += persist.sys.wfd.virtual=0
 
@@ -721,9 +719,6 @@ PRODUCT_VENDOR_PROPERTIES += audio.offload.gapless.enabled=false
 
 # initialize QCA1530 detection
 PRODUCT_VENDOR_PROPERTIES += sys.qca1530=detect
-
-# Enable stm events
-PRODUCT_VENDOR_PROPERTIES += persist.debug.coresight.config=stm-events
 
 # hwui properties
 PRODUCT_VENDOR_PROPERTIES += ro.hwui.texture_cache_size=72 \
@@ -750,25 +745,12 @@ PRODUCT_VENDOR_PROPERTIES += ro.vendor.qti.sys.fw.bg_apps_limit=60
 # Enable ZRAM
 PRODUCT_VENDOR_PROPERTIES += ro.vendor.qti.config.zram=true
 
-#IOP properties
-PRODUCT_VENDOR_PROPERTIES += vendor.iop.enable_uxe=1 \
-                            vendor.perf.iop_v3.enable=true
-
-# Property to enable perf boosts from System Server
-PRODUCT_VENDOR_PROPERTIES += vendor.perf.gestureflingboost.enable=true
-
 #Enable ULMK properties
 PRODUCT_VENDOR_PROPERTIES += ro.lmk.kill_heaviest_task=true \
-                            ro.lmk.kill_timeout_ms=15 \
-                            ro.lmk.enhance_batch_kill=true \
-                            ro.lmk.enable_adaptive_lmk=true \
-                            ro.lmk.vmpressure_file_min=80640 \
+                            ro.lmk.kill_timeout_ms=15
 
 #Property to enable scroll pre-obtain view
 PRODUCT_VENDOR_PROPERTIES += ro.vendor.scroll.preobtain.enable=true
-
-#Expose aux camera for below packages
-PRODUCT_VENDOR_PROPERTIES += vendor.camera.aux.packagelist=org.codeaurora.snapcam
 
 #Display mirroring
 PRODUCT_VENDOR_PROPERTIES += vendor.display.builtin_mirroring=true
